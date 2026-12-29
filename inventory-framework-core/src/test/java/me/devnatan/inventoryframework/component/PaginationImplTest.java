@@ -1,5 +1,6 @@
 package me.devnatan.inventoryframework.component;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -49,6 +50,21 @@ public class PaginationImplTest {
         final Field field = PaginationImpl.class.getDeclaredField("currPageIndex");
         field.setAccessible(true);
         field.set(pagination, pageIndex);
+    }
+
+    @Test
+    void nextPageAdvancesUntilTheLastPage() throws ReflectiveOperationException {
+        final PaginationImpl pagination = newComputedPagination();
+        setPagesCount(pagination, 3);
+
+        assertEquals(2, pagination.nextPage());
+        assertEquals(1, pagination.nextPageIndex());
+        pagination.switchTo(pagination.nextPageIndex());
+        assertEquals(3, pagination.nextPage());
+        assertEquals(2, pagination.nextPageIndex());
+        pagination.switchTo(pagination.nextPageIndex());
+        assertEquals(3, pagination.nextPage());
+        assertEquals(2, pagination.nextPageIndex());
     }
 
     @Test
