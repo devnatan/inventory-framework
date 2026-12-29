@@ -650,7 +650,7 @@ public class PaginationImpl extends AbstractStateValue implements Pagination, In
 
     @Override
     public int nextPage() {
-        return Math.min(getPagesCount(), currentPageIndex() + 1);
+        return Math.min(getPagesCount(), currentPage() + 1);
     }
 
     @Override
